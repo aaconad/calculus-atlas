@@ -6,6 +6,14 @@ const levels = ["", "基础", "进阶", "挑战"];
 let pool = [];
 let current = 0;
 const drafts = new Map();
+const compactLayout = window.matchMedia("(max-width: 760px)");
+function sizeDirectory() {
+  byId("directory").open = !compactLayout.matches;
+}
+sizeDirectory();
+compactLayout.addEventListener("change", sizeDirectory);
+byId("total").textContent = examProblems.length;
+byId("chaptersTotal").textContent = lessons.length;
 
 lessons.forEach((lesson, index) => chapterFilter.add(new Option(lesson.name, index + 1)));
 const initialChapter = new URLSearchParams(location.search).get("chapter");
@@ -19,7 +27,9 @@ function showProblem(index) {
   current = index;
   const problem = pool[index];
   picker.selectedIndex = index;
-  byId("rank").textContent = levels[problem.rank] + " · " + lessons[problem.chapter - 1].name;
+  byId("rank").textContent = levels[problem.rank];
+  byId("rank").dataset.level = problem.rank;
+  byId("chapterName").textContent = lessons[problem.chapter - 1].name;
   byId("examSource").textContent = problem.year + " 学年" + (problem.paper || "期末 A 卷") + " · 第 " + problem.number + " 题";
   byId("examTitle").textContent = problem.topic;
   byId("prompt").innerHTML = mathText(problem.question);
@@ -32,7 +42,7 @@ function showProblem(index) {
   byId("scratch").value = draft;
   byId("prev").disabled = index === 0;
   byId("next").disabled = index === pool.length - 1;
-  byId("position").textContent = "第 " + (index + 1) + " 题，共 " + pool.length + " 题";
+  byId("position").textContent = "第 " + (index + 1) + " / " + pool.length + " 题";
   byId("lessonLink").href = "index.html#chapter-" + problem.chapter;
 }
 
@@ -42,7 +52,7 @@ function filterProblems() {
     (!levelFilter.value || problem.rank === Number(levelFilter.value))
   ).sort((first, second) => first.rank - second.rank || first.chapter - second.chapter);
   picker.replaceChildren(...pool.map((problem, index) => new Option(problem.topic, index)));
-  byId("poolCount").textContent = "已筛选 " + pool.length + " 道，共 " + examProblems.length + " 道";
+  byId("poolCount").textContent = pool.length + " 道";
   showProblem(0);
 }
 
