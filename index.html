@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#154e43"><title>高数图解 · 期末复习手册</title><link rel="stylesheet" href="style.css"><script defer src="lessons.js"></script><script defer src="app.js"></script></head>
+<body>
+<a class="skip" href="#main">跳到章节内容</a>
+<aside id="sidebar">
+  <div class="brand"><span class="brandmark" aria-hidden="true">∿</span><div><strong>高数图解</strong><small>CALCULUS ATLAS</small></div></div>
+  <div class="navhead">上册 · 章节目录</div><nav id="chapters" aria-label="章节目录"></nav>
+  <div class="progressbox"><span class="navhead">我的复习进度</span><p><strong id="doneCount">0</strong> / 21 关</p><progress id="progress" max="21" value="0"></progress></div>
+</aside>
+<main id="main"><header><div><button id="menu" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar">☰</button>复习手册 <span>/</span> 高等数学（上）</div><button id="references">学习资料 ↗</button></header>
+<div class="page">
+  <section class="hero"><div class="wave" aria-hidden="true"></div><div class="heroCopy"><div class="eyebrow" id="heroNumber"></div><h1 id="chapterName"></h1><p id="intro"></p><div class="herolinks"><button id="start">进入图解实验 <b>↓</b></button><button id="toQuiz">章节闯关 →</button></div></div></section>
+  <section id="lab" aria-labelledby="labTitle"><div class="sectionhead"><div class="kicker">VISUAL LAB</div><h2 id="labTitle">图解实验室</h2></div>
+  <div class="labbox"><div class="plot"><div class="plotbar"><span id="functionName"></span><span><i></i> 交互图像</span></div><svg id="chart" viewBox="0 0 560 242" role="img" aria-labelledby="plotTitle plotDesc"></svg></div>
+  <div class="controls"><div class="kicker">参数观察</div><h3 id="model"></h3><p id="instruct"></p><div class="sliderhead"><label for="parameter" id="paramLabel"></label><output for="parameter" id="paramValue"></output></div><input type="range" id="parameter"><div class="ends"><span id="low"></span><span id="high"></span></div><div class="readout"><span id="metric"></span><strong id="metricValue"></strong></div></div></div><p class="observation" id="observation"></p></section>
+  <section id="review" aria-labelledby="reviewTitle"><div class="sectionhead"><div class="kicker">STUDY NOTES</div><h2 id="reviewTitle">章节复习</h2></div><nav id="tabs" aria-label="复习内容"></nav><div id="panel"></div></section>
+  <footer><span>高数图解 · 高等数学上册</span><button id="nextChapter"></button></footer>
+</div></main>
+<dialog id="sources"><button class="close" id="close" aria-label="关闭学习资料">×</button><div class="kicker">REFERENCES</div><h2>本章学习资料</h2><div id="sourceContent"></div></dialog>
+</body></html>
