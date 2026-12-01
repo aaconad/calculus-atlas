@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真题练习 · 高数图解</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="vendor/temml/Temml-Local.css"><script defer src="vendor/temml/temml.min.js"></script><script defer src="math.js"></script><script defer src="lessons.js"></script><script defer src="problems.js"></script><script defer src="practice.js"></script></head>
+<body class="practice"><main class="practice-page">
+<header><a href="index.html">← 返回章节手册</a><span>高数图解 · 高等数学 B1</span></header>
+<section class="practice-intro"><small>武汉大学 · 历年期末试卷</small><h1>真题练习</h1><p>按章节和难度挑题。做完再展开答案，核对自己的推导。</p></section>
+<div class="practice-layout"><section class="filters" aria-label="筛选练习"><h2>挑选题目</h2>
+<label for="chapterFilter">章节</label><select id="chapterFilter"><option value="">全部章节</option></select>
+<label for="levelFilter">难度</label><select id="levelFilter"><option value="">全部难度</option><option value="1">基础</option><option value="2">进阶</option><option value="3">挑战</option></select>
+<label for="problemPicker">题目</label><select id="problemPicker"></select><p id="poolCount"></p></section>
+<article class="exam-card" aria-labelledby="examTitle"><div class="exam-meta"><span id="rank"></span><span id="examSource"></span></div><h2 id="examTitle"></h2><p id="prompt"></p><label for="scratch">我的解题思路</label><textarea id="scratch" rows="3" placeholder="可以记下关键步骤或结果"></textarea>
+<details id="solution"><summary>查看答案与解析</summary><div class="answer"><h3>参考答案</h3><div id="answer"></div><h3>解题步骤</h3><ol id="steps"></ol></div></details>
+<div class="exam-controls"><button id="prev">← 上一题</button><span id="position" aria-live="polite"></span><button id="next">下一题 →</button></div><a id="lessonLink" class="lesson-back" href="index.html">复习本章知识点 →</a></article></div></main></body></html>
