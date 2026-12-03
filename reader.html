@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <title>教材阅读 · 高数图解</title>
+  <link rel="icon" href="shared/calculus.svg">
+  <link rel="stylesheet" href="shared/course.css">
+  <script defer src="reader.js"></script>
+  <style>
+    .book-page { max-width:1090px; margin:auto; padding:30px 20px }
+    .book-tools { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin:14px 0 }
+    .book-tools .button:focus-within { outline:3px solid #b9874b; outline-offset:2px }
+    #pdf-view { width:100%; height:74vh; border:1px solid var(--line); background:var(--white) }
+    #message { margin:10px 0; color:var(--muted); font-size:14px }
+  </style>
+</head><body>
+  <header class="topbar"><div class="top-inner"><a class="brand" href="index.html">高数图解</a><a class="hub-link" href="review/index.html">复习首页</a></div></header>
+  <main class="book-page">
+    <h1>高等数学 · 上册</h1><p id="reference">齐民友 主编 · 第二版</p>
+    <div class="book-tools"><label class="button primary">选择本机教材 PDF<input id="choose-book" type="file" class="sr-only" accept=".pdf,application/pdf"></label>
+      <a id="external-view" class="quiet-link" hidden target="_blank" rel="noopener">单独打开 PDF ↗</a></div>
+    <p id="message" role="status">选择对应的 OCR 教材后，浏览器会记住这份文件并打开章节所在页。</p>
+    <iframe id="pdf-view" title="教材 PDF" hidden></iframe>
+  </main>
+</body></html>

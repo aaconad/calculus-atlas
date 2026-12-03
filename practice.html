@@ -2,70 +2,32 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f6f0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
   <title>真题练习 · 高数图解</title>
+  <link rel="icon" href="shared/calculus.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/temml/Temml-Local.css">
-  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="shared/course.css">
   <script defer src="vendor/temml/temml.min.js"></script>
-  <script defer src="math.js"></script>
   <script defer src="lessons.js"></script>
   <script defer src="problems.js"></script>
-  <script defer src="practice.js?v=2"></script>
+  <script defer src="calculus.js"></script>
+  <script defer src="calculus-bindings.js"></script>
+  <script defer src="shared/progress.js"></script>
+  <script defer src="shared/common.js"></script>
+  <script defer src="shared/practice.js"></script>
+  <script defer src="shared/transfer.js"></script>
 </head>
-<body>
-  <a class="skip" href="#exercise">跳到当前题目</a>
-  <header class="site-bar">
-    <div class="wrap bar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∿</span>高数图解</a>
-      <a class="return" href="index.html">返回章节手册 <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="masthead">
-      <div><p class="source">武汉大学 · 历年期末试卷</p><h1>真题练习</h1></div>
-      <p class="bank-total"><strong id="total"></strong> 道 <span>／</span> <strong id="chaptersTotal"></strong> 章</p>
-      <svg class="plot-art" aria-hidden="true" viewBox="0 0 290 132" fill="none">
-        <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#cccfc2" stroke-width="1"/></pattern></defs>
-        <rect width="290" height="132" fill="url(#grid)"/>
-        <path d="M22 112H279M47 126V8" stroke="#9ea99d"/>
-        <path d="M47 112Q128 -43 236 112Z" fill="#b6d2b9" fill-opacity=".55"/>
-        <path d="M39 129Q127 -58 248 130" stroke="#397263" stroke-width="2.5"/>
-        <path d="M83 25L260 56" stroke="#aa6a3c" stroke-dasharray="5 4"/>
-        <circle cx="146" cy="36" r="4" fill="#975b35"/>
-      </svg>
-    </div>
-    <div class="workspace">
-      <details class="directory" id="directory" open>
-        <summary>挑选题目 <span class="count" id="poolCount"></span></summary>
-        <div class="filter-body">
-          <div class="field"><label for="chapterFilter">章节</label><select id="chapterFilter"><option value="">全部章节</option></select></div>
-          <div class="field"><label for="levelFilter">难度</label><select id="levelFilter"><option value="">全部难度</option><option value="1">基础</option><option value="2">进阶</option><option value="3">挑战</option></select></div>
-          <div class="field topic"><label for="problemPicker">选题目录</label><select id="problemPicker"></select></div>
-        </div>
-      </details>
-      <article class="sheet" id="exercise" tabindex="-1" aria-labelledby="examTitle">
-        <div class="sheet-body">
-          <div class="exam-meta"><span id="rank"></span><span id="chapterName"></span></div>
-          <h2 id="examTitle"></h2>
-          <p class="exam-source" id="examSource"></p>
-          <div class="statement" id="prompt"></div>
-          <label class="scratch-title" for="scratch">解题草稿</label>
-          <textarea id="scratch" rows="3" placeholder="写下思路或中间结果…"></textarea>
-          <details class="solution" id="solution">
-            <summary>查看答案与解析</summary>
-            <div class="solution-body">
-              <h3>参考答案</h3><div id="answer"></div>
-              <h3>解题步骤</h3><ol id="steps"></ol>
-            </div>
-          </details>
-        </div>
-        <nav class="navigation" aria-label="切换题目">
-          <button id="prev">← 上一题</button><span id="position" aria-live="polite"></span><button id="next">下一题 →</button>
-        </nav>
-      </article>
-    </div>
-    <div class="bottom"><a id="lessonLink" href="index.html">复习本章知识点 →</a></div>
-  </main>
-</body>
-</html>
+<body data-course="calculus"><a class="skip" href="#main">跳到正文</a>
+<header class="topbar"><div class="top-inner"><div class="brand-group"><button id="menu" class="menu icon-btn" type="button" aria-label="打开侧栏" aria-expanded="false" aria-controls="rail">☰</button><a class="brand" href="index.html" aria-label="高数图解首页"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 20c4 0 5-11 10-11s5 14 10 14c3 0 4-5 6-13" /></svg></span>高数图解</a></div><nav class="top-nav" aria-label="主导航"><a  href="index.html">章节研读</a><a aria-current="page" href="practice.html">真题练习</a></nav><a class="hub-link" href="review/index.html" aria-label="复习首页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 3.5h7v7H3zM14 3.5h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>复习首页</span></a><a class="textbook" href="reader.html" target="_blank" rel="noopener" aria-label="打开教材 PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-.8 6-.5 9 1 3-1.5 5.8-1.8 9-1v13c-3.2-.9-6-.5-9 1-3-1.5-5.8-1.9-9-1zM12 6.5v13"/></svg><span>教材</span></a></div></header><button id="veil" class="veil" aria-label="关闭侧栏" hidden></button>
+<div class="layout"><aside class="rail" id="rail" aria-label="练习筛选"><div class="rail-top"><div class="rail-caption">练习范围</div><div id="scope" class="scope"></div><div class="filters"><label>复习单元<select id="filter-unit"></select></label><label>题目来源<select id="filter-source"></select></label><label>难度<select id="filter-level"></select></label><button id="reset" type="button" class="subtle">重置筛选</button></div></div><div class="rail-lower"><div class="rail-caption">已掌握</div><div class="progress-line"><strong id="mastered-count"></strong><span>道题</span></div><progress id="mastered-progress" max="210" value="0"></progress></div></aside>
+<main id="main" class="page practice-page"><div class="practice-head"><div class="eyebrow"><i></i> 武汉大学 · 高等数学</div><h1 id="practice-heading">真题练习</h1><p class="muted" id="bank-summary"></p></div>
+<div class="practice-toolbar"><button class="filter-mobile sub-button" id="mobile-filter" type="button">筛选题目</button><label class="picker"><span>选题</span><select id="picker" aria-label="选题目录"></select></label><span id="position" class="mono"></span></div>
+<section id="empty" class="empty" hidden><h2 id="empty-title"></h2><p id="empty-text"></p><button id="empty-reset" class="button primary" type="button">查看全部题目</button></section>
+<article id="question" class="exercise"><div class="question-meta"><span class="pill" id="difficulty"></span><span id="provenance"></span></div><h2 id="question-title"></h2><div id="prompt" class="prompt"></div><div class="source-links" id="source-links"></div>
+<details class="mini-disclosure" id="scratch-box"><summary>我的草稿</summary><textarea id="scratch" rows="4" aria-label="我的解题草稿" placeholder="写下你的思路或中间结果"></textarea></details>
+<details class="mini-disclosure hint" id="hint-box"><summary>看一点提示</summary><div id="hint"></div></details>
+<details class="solution" id="solution"><summary>查看答案与解析</summary><div id="solution-body"></div></details>
+<div class="mark-actions"><button id="wrong" class="sub-button" type="button" aria-pressed="false">加入错题本</button><button id="master" class="sub-button" type="button" aria-pressed="false">标为掌握</button><a id="back-topic" class="quiet-link" href="index.html">回看知识点 <span aria-hidden="true">↗</span></a></div>
+<div class="error-entry" id="error-entry" hidden><label for="reason">我的错因</label><select id="reason"><option value="">选择错因</option><option>概念或条件</option><option>方法选择</option><option>运算或符号</option><option>证明缺步</option></select></div></article>
+<div id="pager" class="pager"><button type="button" class="sub-button" id="prev">← 上一题</button><button type="button" class="button primary" id="next">下一题 →</button></div><footer class="bottom"><span>高数图解</span><span>武汉大学 · 高等数学</span></footer></main></div><div id="toast" class="toast" role="status"></div></body></html>

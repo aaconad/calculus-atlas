@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <title>章节研读 · 线代图解</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../vendor/temml/Temml-Local.css">
+  <link rel="stylesheet" href="../shared/course.css">
+  <script defer src="../vendor/temml/temml.min.js"></script>
+  <script defer src="data/units.js"></script>
+  <script defer src="data/lessons-1.js"></script>
+  <script defer src="data/lessons-2.js"></script>
+  <script defer src="data/lessons-3.js"></script>
+  <script defer src="data/quiz.js"></script>
+  <script defer src="../shared/progress.js"></script>
+  <script defer src="../shared/common.js"></script>
+  <script defer src="labs.js"></script>
+  <script defer src="../shared/study.js"></script>
+  <script defer src="../shared/transfer.js"></script>
+</head>
+<body data-course="linear"><a class="skip" href="#main">跳到正文</a>
+<header class="topbar"><div class="top-inner"><div class="brand-group"><button id="menu" class="menu icon-btn" type="button" aria-label="打开侧栏" aria-expanded="false" aria-controls="rail">☰</button><a class="brand" href="index.html" aria-label="线代图解首页"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 23 11 9 25 7 19 21Z M5 23 19 21 M11 9l8 12" /></svg></span>线代图解</a></div><nav class="top-nav" aria-label="主导航"><a aria-current="page" href="index.html">章节研读</a><a  href="practice.html">真题练习</a></nav><a class="hub-link" href="../review/index.html" aria-label="复习首页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 3.5h7v7H3zM14 3.5h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>复习首页</span></a><a class="textbook" href="sources/textbook.pdf" target="_blank" rel="noopener" aria-label="打开教材 PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-.8 6-.5 9 1 3-1.5 5.8-1.8 9-1v13c-3.2-.9-6-.5-9 1-3-1.5-5.8-1.9-9-1zM12 6.5v13"/></svg><span>教材</span></a></div></header><button id="veil" class="veil" aria-label="关闭侧栏" hidden></button>
+<div class="layout"><aside class="rail" id="rail" aria-label="单元目录"><div class="rail-top"><div class="rail-caption">课程目录</div><nav id="unit-list" aria-label="复习单元"></nav></div><div class="rail-lower"><div class="rail-caption">我的研读进度</div><div class="progress-line"><strong id="read-count">0 / 35</strong><span>知识点</span></div><progress id="read-progress" max="35" value="0"></progress></div></aside>
+<main id="main" class="page"><div class="hero"><div class="hero-copy"><div class="eyebrow"><i></i><span id="unit-meta"></span></div><h1 id="unit-title">行列式</h1><p id="unit-lead" class="lead"></p><div class="hero-actions"><a class="button primary" href="#notes" id="start-reading">开始研读 <span aria-hidden="true">↓</span></a><a class="quiet-link" id="practice-unit" href="practice.html">练本单元 <span aria-hidden="true">→</span></a></div><a class="page-ref" id="unit-source" href="sources/textbook.pdf" target="_blank" rel="noopener"></a></div>
+<section class="lab" aria-labelledby="lab-title"><div class="lab-head"><span class="lab-tag"><i></i> 交互图解</span><output id="metric" for="parameter"></output></div><h2 id="lab-title" class="sr-only"></h2><div class="plot"><svg id="plot" viewBox="0 0 500 228" role="img"></svg></div><div class="lab-controls"><div class="slider-row"><label id="slider-label" for="parameter"></label><output id="slider-value" for="parameter"></output></div><input id="parameter" type="range" aria-describedby="lab-status"><p id="lab-status"></p></div></section></div>
+<section id="notes" class="notes-section" aria-labelledby="notes-title"><div class="section-head"><h2 id="notes-title">知识点讲解</h2><span id="topic-total"></span></div><div id="topics"></div></section>
+<section id="self-check" class="quiz-section"><div class="section-head"><h2>单元自测</h2><span id="quiz-score"></span></div><div id="quiz-content"></div></section>
+<div class="next-row"><a id="next-unit" class="quiet-link" href="index.html"></a></div><footer class="bottom"><span>线代图解</span><span>武汉大学 · 线性代数 A</span></footer></main></div></body></html>

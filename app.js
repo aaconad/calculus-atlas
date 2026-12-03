@@ -1,77 +1,11 @@
-const element = id => document.getElementById(id);
-const pad = value => String(value).padStart(2, "0");
+"use strict";
 const format = value => Number(value.toFixed(4)).toString();
-const textAt = (id, value) => { element(id).innerHTML = mathText(value); };
-const bookPath = "file:///D:/Harmes%20Workspace/大学资料/01_教材/高等数学（齐民友·第二版）上册(OCR).pdf";
-const tabNames = ["必备知识点", "解题技巧", "速记卡片", "章节闯关"];
-let chapter = 0;
-let tab = 0;
-let passed = {};
-try { passed = JSON.parse(localStorage.getItem("calculus-atlas-progress")) || {}; } catch {}
-const key = (index, level) => index + "-" + level;
-const complete = (index, level) => passed[key(index, level)] === true;
-function showProgress() {
-  let count = 0;
-  element("chapters").innerHTML = lessons.map((lesson,index) => {
-    const score = lesson.quiz.filter((_, level) => complete(index, level)).length;
-    count += score;
-    return `<a class="chapterLink ${index===chapter?"active":""}" href="#chapter-${index+1}" ${index===chapter?'aria-current="page"':""}><span class="num">${pad(index+1)}</span><span>${lesson.name}</span><span class="tick">${score===3?"✓":""}</span></a>`;
-  }).join("");
-  textAt("doneCount",count);
-  element("progress").value = count;
-}
-function renderPanel() {
-  const lesson = lessons[chapter];
-  element("tabs").innerHTML = tabNames.map((title,index)=>`<button data-tab="${index}" class="${index===tab?"selected":""}" aria-pressed="${index===tab}">${mathText(title)}</button>`).join("");
-  let html;
-  if(tab===0) html = '<div class="notegrid">'+lesson.notes.map(([title,formula,body])=>`<article class="note"><h3>${mathText(title)}</h3><div class="formula">${mathText(formula)}</div><p>${mathText(body)}</p></article>`).join("")+"</div>";
-  if(tab===1) html = '<div class="techgrid">'+lesson.tips.map(([title,body])=>`<article class="tech"><h3>${mathText(title)}</h3><p>${mathText(body)}</p></article>`).join("")+"</div>";
-  if(tab===2) html = '<div class="cardgrid">'+lesson.cards.map(([question],index)=>`<button class="flash" data-card="${index}" aria-expanded="false"><small>速记卡 · ${pad(index+1)}</small><strong>${mathText(question)}</strong><span>翻看答案 ↻</span></button>`).join("")+"</div>";
-  if(tab===3) html = lesson.quiz.map(([question,choices,answer,explanation],level)=>{
-    const cleared = complete(chapter,level);
-    const options = choices.map((choice,index)=>`<button data-level="${level}" data-choice="${index}" class="${cleared&&index===answer?"correct":""}" aria-pressed="${cleared&&index===answer}">${mathText(choice)}</button>`).join("");
-    return `<article class="quiz"><small>关卡 ${pad(level+1)} · ${["概念辨认","基本运算","综合应用"][level]} ${cleared?"✓ 已通过":""}</small><h3>${mathText(question)}</h3><div class="options">${options}</div><p class="feedback" role="status">${cleared?mathText(explanation):""}</p></article>`;
-  }).join("");
-  element("panel").innerHTML = html;
-}
-element("tabs").onclick = event => {
-  const btn=event.target.closest("[data-tab]");
-  if(btn){ tab=Number(btn.dataset.tab);renderPanel();element("tabs").children[tab].focus(); }
-};
-element("panel").onclick = event => {
-  const btn = event.target.closest("button");
-  if(!btn) return;
-  const lesson=lessons[chapter];
-  if(btn.hasAttribute("data-card")){
-    const flipped=btn.getAttribute("aria-expanded")==="false";
-    btn.setAttribute("aria-expanded",flipped);
-    btn.querySelector("strong").innerHTML=mathText(lesson.cards[Number(btn.dataset.card)][Number(flipped)]);
-    btn.querySelector("span").textContent=flipped?"返回题面 ↻":"翻看答案 ↻";
-    return;
-  }
-  const level=Number(btn.dataset.level),choice=Number(btn.dataset.choice);
-  const [, , answer,explanation]=lesson.quiz[level];
-  const cleared=choice===answer;
-  const box=btn.closest("article");
-  for(const option of box.querySelectorAll("button")){
-    option.classList.remove("correct","wrong");
-    option.setAttribute("aria-pressed",option===btn);
-  }
-  btn.classList.add(cleared?"correct":"wrong");
-  box.querySelector(".feedback").innerHTML=mathText(cleared?"答对了。"+explanation:"再想一想。"+explanation+" 请选择符合推导的选项。");
-  if(cleared){
-    passed[key(chapter,level)]=true;
-    try {localStorage.setItem("calculus-atlas-progress",JSON.stringify(passed));} catch {}
-    if(!box.querySelector("small").textContent.includes("已通过")) box.querySelector("small").textContent+=" ✓ 已通过";
-    showProgress();
-  }
-};
 const ranges=[
   [-5.6,5.6,-.4,1.35,1,.5],[-1,2.8,-1,7,1,2],[-.35,2.35,-.8,5,1,1],
   [-2.4,2.4,-2.7,6.4,1,2],[-.22,2.24,-.5,4.6,.5,1],[-.5,12.6,-.15,1.2,2,.25],[-2,1.35,-6.8,6.8,1,2]
 ];
-function drawChart(){
-  const lesson=lessons[chapter], value=Number(element("parameter").value);
+function drawChart(chapter){
+  const lesson=lessons[chapter], value=Number(byId("parameter").value);
   const [xmin,xmax,ymin,ymax,xstep,ystep]=ranges[chapter];
   const left=34,right=543,top=18,bottom=220;
   const px=x=>left+(x-xmin)/(xmax-xmin)*(right-left);
@@ -138,50 +72,21 @@ function drawChart(){
     measurement=format(value*Math.E);
     observation=value===0?"当 $c=0$ 时，$y=0$ 是常值解，横轴上的方向线全部水平。":"代入初值得 $y="+(value===1?"":value===-1?"-":format(value))+"e^x$。在 $x=1$ 处，函数值与切线斜率均约为 "+measurement+"。";
   }
-  element("chart").innerHTML=`<title id="plotTitle">${lesson.model}</title><desc id="plotDesc">${lesson.model}，${lesson.metric.replaceAll("$","")}为 ${measurement}。详细说明见图下读图提示。</desc><defs><clipPath id="plotclip"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}"/></clipPath></defs>${grid}${labels}<g clip-path="url(#plotclip)">${graph}</g>`;
-  textAt("paramValue",format(value));textAt("metricValue",measurement);
-  element("observation").innerHTML="<b>读图提示　</b>"+mathText(observation);
+  byId("plot").innerHTML=`<title id="plotTitle">${lesson.model}</title><desc id="plotDesc">${lesson.model}，${lesson.metric.replaceAll("$","")}为 ${measurement}。详细说明见图下读图提示。</desc><defs><clipPath id="plotclip"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}"/></clipPath></defs>${grid}${labels}<g clip-path="url(#plotclip)">${graph}</g>`;
+  byId("slider-value").textContent = format(value);
+  byId("metric").innerHTML = rich(lesson.metric) + " = " + escapeText(measurement);
+  byId("lab-status").innerHTML = rich(observation);
 }
-function mesh(){
-  const project=(u,v)=>{const radius=Math.hypot(u*.95,v);const height=radius<.001?1:Math.sin(radius*2.2)/(radius*2.2);return [(240+(u-v)*34).toFixed(1),(137+(u+v)*11-height*83).toFixed(1)].join(",");};
-  let paths="";
-  for(let index=0;index<=36;index++){
-    const fixed=-3.5+7*index/36;
-    for(const reverse of [false,true]){
-      let shape="";
-      for(let step=0;step<=70;step++){
-        const variable=-3.5+7*step/70;
-        shape+=(step?"L":"M")+(reverse?project(variable,fixed):project(fixed,variable));
-      }
-      paths+='<path d="'+shape+'"/>';
-    }
-  }
-  document.querySelector(".wave").innerHTML='<svg viewBox="0 0 480 235" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#c3dca0" stroke-width=".85" opacity=".8">'+paths+"</g></svg>";
+
+function startLab(unit) {
+  const chapter = units.indexOf(unit);
+  const lesson = unit.lesson;
+  const [label, min, max, step, value] = lesson.slider;
+  byId("lab-title").textContent = lesson.model;
+  byId("slider-label").innerHTML = rich(label);
+  byId("plot").setAttribute("viewBox","0 0 568 242");
+  byId("plot").setAttribute("aria-labelledby","plotTitle plotDesc");
+  Object.assign(byId("parameter"), {min, max, step, value});
+  byId("parameter").oninput = () => drawChart(chapter);
+  drawChart(chapter);
 }
-function closeMenu(){document.body.classList.remove("menu");element("menu").setAttribute("aria-expanded","false");}
-function renderChapter(){
-  const route=location.hash.match(/^#chapter-([1-7])$/);
-  chapter=route?Number(route[1])-1:0;
-  const lesson=lessons[chapter];tab=0;closeMenu();showProgress();
-  document.title=lesson.name+" · 高数图解";
-  textAt("heroNumber","CHAPTER "+pad(chapter+1)+" / 07");textAt("chapterName",lesson.name);
-  textAt("intro",lesson.intro);textAt("functionName",lesson.formula);textAt("model",lesson.model);textAt("instruct",lesson.instruction);
-  const [caption,min,max,step,value]=lesson.slider;
-  textAt("paramLabel",caption);textAt("low",min);textAt("high",max);textAt("metric",lesson.metric);
-  Object.assign(element("parameter"),{min,max,step,value});
-  element("sourceContent").innerHTML=`<a class="source" href="${encodeURI(decodeURI(bookPath))}#page=${lesson.page+13}" target="_blank" rel="noopener"><small>齐民友 主编 · 第二版 · 上册</small><strong>第 ${chapter+1} 章　${lesson.name} ↗</strong><br>教材第 ${lesson.page} 页起</a><a class="source" href="https://www.bilibili.com/video/BV1Eb411u7Fw/?p=${lesson.video[0]}" target="_blank" rel="noopener"><small>哔哩哔哩 · 宋浩老师《高等数学》</small><strong>P${lesson.video[0]}　${lesson.video[1]} ↗</strong></a>`;
-  textAt("nextChapter",chapter===6?"回到第一章 ↑":"下一章 · "+lessons[chapter+1].name+" →");
-  element("chapterPractice").href = "practice.html?chapter=" + (chapter + 1);
-  drawChart();renderPanel();window.scrollTo({top:0,behavior:"instant"});
-}
-element("parameter").oninput=drawChart;
-element("menu").onclick=()=>{const open=document.body.classList.toggle("menu");element("menu").setAttribute("aria-expanded",open);};
-element("chapters").onclick=closeMenu;
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
-element("start").onclick=()=>{element("lab").scrollIntoView();element("parameter").focus({preventScroll:true});};
-element("toQuiz").onclick=()=>{tab=3;renderPanel();element("review").scrollIntoView();element("tabs").children[3].focus({preventScroll:true});};
-element("nextChapter").onclick=()=>{location.hash="chapter-"+((chapter+1)%lessons.length+1);};
-element("references").onclick=()=>element("sources").showModal();
-element("close").onclick=()=>element("sources").close();
-window.addEventListener("hashchange",renderChapter);
-mesh();renderChapter();
